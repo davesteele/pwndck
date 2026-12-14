@@ -5,3 +5,6 @@ dist/
 .pytest_cache/
 .coverage/
 locale/pwndck.pot
+# pyinstall detrius
+build/
+pwndck.spec
