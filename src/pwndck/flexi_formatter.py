@@ -27,11 +27,17 @@ class FlexiHelpFormatter(RawTextHelpFormatter):
 
     def _indents(self, line):
         """Return line indent level and "sub_indent" for bullet list text."""
+        indent = 0
+        submatch = 0
 
-        indent = len(_re.match(INDENT_MATCH, line).group(1))
+        indent_match = _re.match(INDENT_MATCH, line)
+        if indent_match:
+            indent = len(indent_match.group(1))
+
         list_match = _re.match(LIST_MATCH, line)
         if list_match:
-            sub_indent = indent + len(list_match.group(2))
+            submatch = list_match.group(2)
+            sub_indent = indent + len(submatch)
         else:
             sub_indent = indent
 
