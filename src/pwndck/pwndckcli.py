@@ -164,7 +164,7 @@ def run_cli(args: argparse.Namespace) -> int:
 
 
 def main():
-    errmsg = {
+    errmsg: dict[type[BaseException], str] = {
         FileNotFoundError: _("ERROR - Input file not found"),
         PermissionError: _("ERROR - Insufficient permissions for input file"),
         KeyboardInterrupt: "",
