@@ -1,3 +1,11 @@
+pwndck (1.3-1) UNRELEASED; urgency=medium
+
+  * Move build from poetry to uv.
+  * Fix minor formatting issue in FlexiFormatter help formatter.
+  * Improve typing per ty.
+
+ -- David Steele <steele@debian.org>  Sat, 26 Dec 2026 13:55:47 -0500
+
 pwndck (1.2-1) unstable; urgency=medium
 
   * General cleanup.

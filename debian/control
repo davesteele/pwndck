@@ -7,7 +7,7 @@ Build-Depends:
     dh-python,
     python3-all,
     python3 (>= 3.9),
-    python3-poetry-core,
+    python3-uv-build,
     pandoc,
     python3-pytest,
     python3-pytest-mock,

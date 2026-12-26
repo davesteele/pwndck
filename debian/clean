@@ -8,3 +8,4 @@ locale/pwndck.pot
 # pyinstall detrius
 build/
 pwndck.spec
+pwndck.build/
