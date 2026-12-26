@@ -12,7 +12,7 @@ import gettext
 import sys
 import textwrap
 import types
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 
 from pwndck.db_size import estimate_db, fmt_num
 from pwndck.flexi_formatter import FlexiHelpFormatter
@@ -20,13 +20,13 @@ from pwndck.processpw import PwndException, process_pw
 from pwndck.quiet_print import Q
 from pwndck.version import __version__
 
-lang = gettext.translation("pwndck", fallback=True)
-_ = lang.gettext
+lang: gettext.NullTranslations = gettext.translation("pwndck", fallback=True)
+_: Callable[[str], str] = lang.gettext
 
 
 def parse_args():
 
-    PWNDURL = "https://haveibeenpwned.com/API/v3#PwnedPasswords"
+    PWNDURL: str = "https://haveibeenpwned.com/API/v3#PwnedPasswords"
 
     parser = argparse.ArgumentParser(
         description=_("Report # of password hits in HaveIBeenPwned"),
@@ -125,7 +125,7 @@ def get_passwords(
 
 
 def use_verbose(passwords: Iterable[str]) -> bool:
-    verbose = isinstance(passwords, types.GeneratorType) or (
+    verbose: bool = isinstance(passwords, types.GeneratorType) or (
         isinstance(passwords, list) and len(passwords) > 1
     )
     return verbose
@@ -133,7 +133,7 @@ def use_verbose(passwords: Iterable[str]) -> bool:
 
 def run_cli(args: argparse.Namespace) -> int:
 
-    return_val = 0
+    return_val: int = 0
 
     if args.estimatedb:
         mean, _stddev = estimate_db()
@@ -164,7 +164,7 @@ def run_cli(args: argparse.Namespace) -> int:
 
 
 def main():
-    errmsg = {
+    errmsg: dict[type[BaseException], str] = {
         FileNotFoundError: _("ERROR - Input file not found"),
         PermissionError: _("ERROR - Insufficient permissions for input file"),
         KeyboardInterrupt: "",
