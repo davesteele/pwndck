@@ -31,6 +31,7 @@ pythonpath: str = str(envpath / "bin" / "python")
 pkgs: list[str] = [
     "pytest",
     "ruff",
+    "ty",
 ]
 
 targets: str = "src/pwndck test devtest.py"
@@ -73,6 +74,7 @@ tests: list[str] = [
     f"ruff format --check {targets}",
     f"ruff check --select I {targets}",
     f"ruff check {targets}",
+    "ty check",
     "pytest -m always_run",
 ]
 
